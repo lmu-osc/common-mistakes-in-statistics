@@ -7,9 +7,9 @@ title: "The Multiple Testing Problem"
 source("../R/setup.R")
 ```
 
-Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p < 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of "giving the data a second chance", such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such "playing with data until reaching significance" is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.
+Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p \< 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of "giving the data a second chance", such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such "playing with data until reaching significance" is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.
 
-Yet what is sometimes overlooked is what we called "cryptic multiple hypothesis testing" during model selection [@forstmeier2011]. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e. too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be "the perfect crime" that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.
+Yet what is sometimes overlooked is what we called "cryptic multiple hypothesis testing" during model selection [@forstmeier2010]. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e. too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be "the perfect crime" that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.
 
 ## Simulating model selection
 
@@ -50,9 +50,21 @@ The high significance of the minimal model (p = `r fmt_p(p_overall(minimal_model
 ```{r}
 minimal_model_8 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 8)
 minimal_model_9 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 9)
-minimal_model_10 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 10)
-minimal_model_11 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 11)
-minimal_model_12 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 12)
+minimal_model_10 <- Model_Simplifier(
+  N_OBS = 30,
+  N_MAIN_EFFECTS = 6,
+  MYSEED = 10
+)
+minimal_model_11 <- Model_Simplifier(
+  N_OBS = 30,
+  N_MAIN_EFFECTS = 6,
+  MYSEED = 11
+)
+minimal_model_12 <- Model_Simplifier(
+  N_OBS = 30,
+  N_MAIN_EFFECTS = 6,
+  MYSEED = 12
+)
 
 # All six minimal models, for the summary in the text below
 minimal_models <- list(

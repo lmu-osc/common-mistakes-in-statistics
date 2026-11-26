@@ -7,7 +7,7 @@ title: "Dealing with Non-Gaussian Data"
 source("../R/setup.R")
 ```
 
-Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, "Gaussian", errors) and be pretty safe (see @knief2021). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.
+Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, "Gaussian", errors) and be pretty safe (see [@knief2021]). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.
 
 ## A Poisson model of latency data
 
@@ -122,7 +122,7 @@ summary(mod_latency4)
 Again, we get a reasonable p-value (p = `r fmt_p(coef(summary(mod_latency4))[2, 4])`).
 
 ::: {.callout-tip title="Lesson 3"}
-The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see @knief2021) yield the same conclusion? If not, better don't trust the Poisson model!
+The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see [@knief2021]) yield the same conclusion? If not, better don't trust the Poisson model!
 :::
 
 ::: {.callout-note title="Your turn"}

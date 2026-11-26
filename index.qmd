@@ -6,7 +6,7 @@ description: "A self-paced tutorial working through the statistical mistakes tha
 
 Statistical testing is used to distinguish "significant" patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e. effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e. we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.
 
-Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in @forstmeier2017.
+Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in [@forstmeier2016].
 
 ## Tutorial Overview
 
@@ -21,8 +21,8 @@ The tutorial is split into the following sections:
 ::: {.callout-warning title="Software"}
 This tutorial assumes you have the following software installed:
 
--   [R](https://cran.r-project.org/)
--   [RStudio](https://posit.co/download/rstudio-desktop/)
+- [R](https://cran.r-project.org/)
+- [RStudio](https://posit.co/download/rstudio-desktop/)
 
 If you don't have them yet, follow [these installation instructions](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html). You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector). If you don't, visit [this introduction to R](https://www.tutorialspoint.com/r/index.htm).
 :::
@@ -55,26 +55,19 @@ The chunks set random seeds, so the data simulated on your machine is the same a
 Many sections end with a prompt to change one of the numbers in the simulation. Run the chunk again and look at how easily a "significant" result can appear out of random noise.
 :::
 
-:::: {.columns}
-
-::: {.column width="47.5%"}
-
+:::::::: columns
+:::: {.column width="47.5%"}
 ::: {.callout-tip title="Support the LMU Open Science Center!"}
-
 **Like this tutorial? Be sure to give [the repository]({{< meta repo-url >}}) a star and [follow us on GitHub](https://github.com/lmu-osc)!**
 :::
-
-:::
+::::
 
 ::: {.column width="5%"}
 :::
 
-::: {.column width="47.5%"}
-
+:::: {.column width="47.5%"}
 ::: {.callout-tip title="Questions about this tutorial?"}
 **If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**
 :::
-
-:::
-
 ::::
+::::::::
