@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A self-paced tutorial on the statistical mistakes that most often produce anti-conservative p-values, based on the R script by Wolfgang Forstmeier.">
+<meta name="description" content="A self-paced tutorial working through the statistical mistakes that most often yield anti-conservative p-values, with worked R examples, based on the script by Wolfgang Forstmeier.">
 
 <title>Common Mistakes in Statistics</title>
 <style>
@@ -62,7 +62,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,6 +91,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./multiple-testing/index.html" rel="next">
 <link href="site_libs/quarto-contrib/quarto-project/lmu-osc/tutorial-template/_extensions/lmu-osc/osc-brand/lmu-osc-favicon.jpg" rel="icon" type="image/jpeg">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -397,6 +417,24 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
  <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multiple-testing/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multiple Testing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pseudoreplication/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudoreplication</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./non-gaussian-data/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Non-Gaussian Data</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -407,6 +445,8 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
    
   <ul>
   <li><a href="#tutorial-overview" id="toc-tutorial-overview" class="nav-link active" data-scroll-target="#tutorial-overview">Tutorial Overview</a></li>
+  <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
+  <li><a href="#how-to-work-through-the-tutorial" id="toc-how-to-work-through-the-tutorial" class="nav-link" data-scroll-target="#how-to-work-through-the-tutorial">How to work through the tutorial</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/lmu-osc/common-mistakes-in-statistics/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/lmu-osc/common-mistakes-in-statistics/blob/main/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/lmu-osc/common-mistakes-in-statistics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -417,12 +457,12 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Common Mistakes in Statistics</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">A practical guide to avoiding false-positive findings in your own analyses</p>
+<p class="subtitle lead">Recognising and avoiding the analyses that produce false positives</p>
 </div>
 
 <div>
   <div class="description">
-    A self-paced tutorial on the statistical mistakes that most often produce anti-conservative p-values, based on the R script by Wolfgang Forstmeier.
+    A self-paced tutorial working through the statistical mistakes that most often yield anti-conservative p-values, with worked R examples, based on the script by Wolfgang Forstmeier.
   </div>
 </div>
 
@@ -439,19 +479,16 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 </header>
 
 
-<p>THIS IS YOUR HOME PAGE FILE. DO NOT RENAME OR DELETE THIS FILE.</p>
-<p>When writing our tutorial, please adhere to proper nesting of your headers. That is, you should always nest in this order:</p>
-<pre><code>title &gt; h2 &gt; h3 &gt; h4 &gt; h5 &gt; h6</code></pre>
-<p>where <code>title</code> is the <code>title:</code> YAML key defined at the top of every Qmd file. Do not use individual <code>&lt;h1&gt;</code> or <code>#</code> header tags.</p>
+<p>Statistical testing is used to distinguish “significant” patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e.&nbsp;effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e.&nbsp;we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.</p>
+<p>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in <span class="citation" data-cites="forstmeier2017">Forstmeier et al. (<a href="#ref-forstmeier2017" role="doc-biblioref">2017</a>)</span>.</p>
 <section id="tutorial-overview" class="level2">
 <h2 class="anchored" data-anchor-id="tutorial-overview">Tutorial Overview</h2>
-<p>This <strong>self-paced tutorial</strong> is intended to take X hours to complete.</p>
-<p>Statistical testing is used to distinguish “significant” patterns from random noise, but there are many ways to accidentally obtain anti-conservative p-values. This tutorial works through the most common and most serious mistakes, using worked R examples, so that you can recognise them both in your own analyses and in published studies.</p>
+<p>This <strong>self-paced tutorial</strong> is intended to take several hours to complete. Each section works through one mistake using a worked example: we first reproduce the mistake in a simulated data set where we know the truth, and only then correct it.</p>
 <p>The tutorial is split into the following sections:</p>
 <ol type="1">
-<li><a href=""><strong>topic-one</strong></a> talks about the first topic</li>
-<li><a href=""><strong>topic-two</strong></a> discusses the second topic</li>
-<li>…etc</li>
+<li><a href="./multiple-testing/index.html"><strong>The multiple testing problem</strong></a> — how automatic model simplification can turn random noise into a convincing minimal model.</li>
+<li><a href="./pseudoreplication/index.html"><strong>Pseudoreplication</strong></a> — repeated measurements from the same individual, individual differences in slopes, and genetic relatedness: why treating dependent observations as independent inflates your confidence.</li>
+<li><a href="./non-gaussian-data/index.html"><strong>Dealing with non-Gaussian data</strong></a> — the risks of modelling count data with a Poisson error distribution, and why a Gaussian model is usually the safer choice.</li>
 </ol>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -459,16 +496,49 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Recommended Software
+<span class="screen-reader-only">Warning</span>Software
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>This tutorial assumes you have the following software installed:</p>
 <ul>
-<li>R (https://cran.r-project.org/)</li>
-<li>RStudio (https://posit.co/download/rstudio-desktop/)</li>
+<li><a href="https://cran.r-project.org/">R</a></li>
+<li><a href="https://posit.co/download/rstudio-desktop/">RStudio</a></li>
 </ul>
-<p>If you do not have them yet, follow <a href="https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html">these installation instructions</a>. You should also know some R basics (e.g.&nbsp;how to select a value in a data frame, how to create a vector; if not, see https://www.tutorialspoint.com/r/index.htm).</p>
+<p>If you don’t have them yet, follow <a href="https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html">these installation instructions</a>. You should also know some R basics (e.g.&nbsp;how to select a value in a data frame, how to create a vector). If you don’t, visit <a href="https://www.tutorialspoint.com/r/index.htm">this introduction to R</a>.</p>
+</div>
+</div>
+</section>
+<section id="packages" class="level2">
+<h2 class="anchored" data-anchor-id="packages">Packages</h2>
+<p>The tutorial uses the following packages. If any of them are missing, remove the <code>#</code> in front of the <code>install.packages()</code> line and run it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c("lme4", "lmerTest", "ggplot2", "pedigreemm", "data.table", "magrittr"))</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lmerTest)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pedigreemm)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magrittr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each page loads these packages for you, so you only need to install them once.</p>
+</section>
+<section id="how-to-work-through-the-tutorial" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-work-through-the-tutorial">How to work through the tutorial</h2>
+<p>Work through the pages in the order given by the sidebar menu. Each page is self-contained: the code chunks are meant to be read together with the text, and every page can be re-run from top to bottom.</p>
+<p>The chunks set random seeds, so the data simulated on your machine is the same as the data used in the text, and the numbers you see will match the numbers quoted in the prose. Wherever you change a seed or a sample size — and you are encouraged to do so — those numbers will change, and that is part of the point.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your turn
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Many sections end with a prompt to change one of the numbers in the simulation. Run the chunk again and look at how easily a “significant” result can appear out of random noise.</p>
 </div>
 </div>
 <div class="columns">
@@ -508,9 +578,14 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 
 <!-- -->
 
+
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-forstmeier2017" class="csl-entry" role="listitem">
+Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2017. <span>“Detecting and Avoiding Likely False-Positive Findings – a Practical Guide.”</span> <em>Biological Reviews</em> 92 (4): 1941–68. <a href="https://doi.org/10.1111/brv.12315">https://doi.org/10.1111/brv.12315</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1111,69 +1186,97 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./multiple-testing/index.html" class="pagination-link" aria-label="Multiple Testing">
+        <span class="nav-page-text">Multiple Testing</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Common Mistakes in Statistics"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "A practical guide to avoiding false-positive findings in your own analyses"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "A self-paced tutorial on the statistical mistakes that most often produce anti-conservative p-values, based on the R script by Wolfgang Forstmeier."</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Recognising and avoiding the analyses that produce false positives"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "A self-paced tutorial working through the statistical mistakes that most often yield anti-conservative p-values, with worked R examples, based on the script by Wolfgang Forstmeier."</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>THIS IS YOUR HOME PAGE FILE. DO NOT RENAME OR DELETE THIS FILE.</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>Statistical testing is used to distinguish "significant" patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e. effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e. we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>When writing our tutorial, please adhere to proper nesting of your headers. That is, you should always nest in this order:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in @forstmeier2017.</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="in">title &gt; h2 &gt; h3 &gt; h4 &gt; h5 &gt; h6</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tutorial Overview</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>This **self-paced tutorial** is intended to take several hours to complete. Each section works through one mistake using a worked example: we first reproduce the mistake in a simulated data set where we know the truth, and only then correct it.</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>where <span class="in">`title`</span> is the <span class="in">`title:`</span> YAML key defined at the top of every Qmd file. Do not use individual <span class="in">`&lt;h1&gt;`</span> or <span class="in">`#`</span> header tags.</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>The tutorial is split into the following sections:</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tutorial Overview</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>This **self-paced tutorial** is intended to take X hours to complete.</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span><span class="co">[</span><span class="ot">**The multiple testing problem**</span><span class="co">](multiple-testing/index.qmd)</span> — how automatic model simplification can turn random noise into a convincing minimal model.</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span><span class="co">[</span><span class="ot">**Pseudoreplication**</span><span class="co">](pseudoreplication/index.qmd)</span> — repeated measurements from the same individual, individual differences in slopes, and genetic relatedness: why treating dependent observations as independent inflates your confidence.</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span><span class="co">[</span><span class="ot">**Dealing with non-Gaussian data**</span><span class="co">](non-gaussian-data/index.qmd)</span> — the risks of modelling count data with a Poisson error distribution, and why a Gaussian model is usually the safer choice.</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>Statistical testing is used to distinguish "significant" patterns from random noise, but there are many ways to accidentally obtain anti-conservative p-values. This tutorial works through the most common and most serious mistakes, using worked R examples, so that you can recognise them both in your own analyses and in published studies.</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>The tutorial is split into the following sections:</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span><span class="co">[</span><span class="ot">**topic-one**</span><span class="co">]()</span> talks about the first topic</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span><span class="co">[</span><span class="ot">**topic-two**</span><span class="co">]()</span> discusses the second topic</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>...etc</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="Recommended Software"}</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>This tutorial assumes you have the following software installed:</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="Software"}</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>This tutorial assumes you have the following software installed:</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span><span class="co">[</span><span class="ot">R</span><span class="co">](https://cran.r-project.org/)</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span><span class="co">[</span><span class="ot">RStudio</span><span class="co">](https://posit.co/download/rstudio-desktop/)</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>If you don't have them yet, follow <span class="co">[</span><span class="ot">these installation instructions</span><span class="co">](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html)</span>. You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector). If you don't, visit <span class="co">[</span><span class="ot">this introduction to R</span><span class="co">](https://www.tutorialspoint.com/r/index.htm)</span>.</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Packages</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>R (https://cran.r-project.org/)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>RStudio (https://posit.co/download/rstudio-desktop/)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>If you do not have them yet, follow <span class="co">[</span><span class="ot">these installation instructions</span><span class="co">](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html)</span>. You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector; if not, see https://www.tutorialspoint.com/r/index.htm).</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Support the LMU Open Science Center!"}</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>**Like this tutorial? Be sure to give [the repository]({{&lt; meta repo-url &gt;}}) a star and [follow us on GitHub](https://github.com/lmu-osc)!**</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>The tutorial uses the following packages. If any of them are missing, remove the <span class="in">`#`</span> in front of the <span class="in">`install.packages()`</span> line and run it.</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c("lme4", "lmerTest", "ggplot2", "pedigreemm", "data.table", "magrittr"))</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lmerTest)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pedigreemm)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magrittr)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>Each page loads these packages for you, so you only need to install them once.</span>
 <span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>::: {.column width="5%"}</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to work through the tutorial</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>Work through the pages in the order given by the sidebar menu. Each page is self-contained: the code chunks are meant to be read together with the text, and every page can be re-run from top to bottom.</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>The chunks set random seeds, so the data simulated on your machine is the same as the data used in the text, and the numbers you see will match the numbers quoted in the prose. Wherever you change a seed or a sample size — and you are encouraged to do so — those numbers will change, and that is part of the point.</span>
 <span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Questions about this tutorial?"}</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Your turn"}</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>Many sections end with a prompt to change one of the numbers in the simulation. Run the chunk again and look at how easily a "significant" result can appear out of random noise.</span>
 <span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Support the LMU Open Science Center!"}</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>**Like this tutorial? Be sure to give [the repository]({{&lt; meta repo-url &gt;}}) a star and [follow us on GitHub](https://github.com/lmu-osc)!**</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>::: {.column width="5%"}</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Questions about this tutorial?"}</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>::::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
