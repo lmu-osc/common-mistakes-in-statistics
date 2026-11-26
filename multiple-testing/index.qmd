@@ -1,0 +1,78 @@
+---
+title: "The Multiple Testing Problem"
+---
+
+```{r}
+#| include: false
+source("../R/setup.R")
+```
+
+Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p < 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of "giving the data a second chance", such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such "playing with data until reaching significance" is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.
+
+Yet what is sometimes overlooked is what we called "cryptic multiple hypothesis testing" during model selection [@forstmeier2011]. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e. too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be "the perfect crime" that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.
+
+## Simulating model selection
+
+Let us assume we have 30 observations and 6 predictors, and that all values are drawn from a normal distribution.
+
+```{r}
+N_OBS <- 30
+N_MAIN_EFFECTS <- 6
+
+# A seed makes the randomly generated data reproducible
+set.seed(7)
+
+mydata <- matrix(
+  data = rnorm(N_OBS * (N_MAIN_EFFECTS + 1)),
+  nrow = N_OBS,
+  ncol = N_MAIN_EFFECTS + 1
+) |>
+  data.table()
+
+colnames(mydata) <- c("Y", LETTERS[1:N_MAIN_EFFECTS])
+head(mydata)
+```
+
+The first column is the dependent variable `Y`, the remaining columns are the predictors A, B, C, and so on. Because everything was generated at random, we know that none of these predictors can possibly affect `Y`.
+
+Now we fit a full model that tries to explain `Y` by the 6 main effects (A–F) and by the 15 two-way interactions, and we then automatically simplify this "full model" by always removing the least significant term until we get a "minimal model".
+
+```{r}
+# Model_Simplifier() generates the same kind of data, fits the full model,
+# and removes the least significant term until only significant terms remain
+source("../R/model-simplifier.R")
+
+minimal_model <- Model_Simplifier()
+```
+
+The high significance of the minimal model (p = `r fmt_p(p_overall(minimal_model))`) and of its terms (up to p = `r fmt_p(min(coef(summary(minimal_model))[-1, 4]))`) is remarkable, given that `Y` is pure noise. Let's try this again with different seeds.
+
+```{r}
+minimal_model_8 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 8)
+minimal_model_9 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 9)
+minimal_model_10 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 10)
+minimal_model_11 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 11)
+minimal_model_12 <- Model_Simplifier(N_OBS = 30, N_MAIN_EFFECTS = 6, MYSEED = 12)
+
+# All six minimal models, for the summary in the text below
+minimal_models <- list(
+  minimal_model,
+  minimal_model_8,
+  minimal_model_9,
+  minimal_model_10,
+  minimal_model_11,
+  minimal_model_12
+)
+```
+
+Across these six runs, `r sum(!is.na(sapply(minimal_models, p_overall)))` of them produced a minimal model whose terms are all significant, with overall p-values between `r fmt_p(min(sapply(minimal_models, p_overall), na.rm = TRUE))` and `r fmt_p(max(sapply(minimal_models, p_overall), na.rm = TRUE))`. Each of those would look like a publishable result, and each of them describes a relationship that does not exist. The two runs that kept no predictor at all are, in a sense, the honest outcome: the selection procedure only stops when there is nothing left to remove or when something looks significant.
+
+::: {.callout-tip title="Lesson 1"}
+Automatic model simplification comes with a considerable burden of multiple testing, especially if the initial full model was over-fitted (N < 3k, where k is the number of parameters). Minimal models often look convincing, but the problematic history of getting there is often forgotten. Exploratory testing of many interaction terms is generally discouraged. Realistically, one can argue that interactions require [16 times more data than main effects](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/). If N is small (e.g. N < 30), it is better to test each predictor singly.
+:::
+
+::: {.callout-note title="Your turn"}
+Change `N_OBS` and `N_MAIN_EFFECTS` in the chunk above, or pick your own seed, and run `Model_Simplifier()` again. How often does a minimal model survive when the data are generated from scratch? What happens if you keep 30 observations but reduce the number of predictors to 2, so that the full model is no longer over-fitted?
+
+The function itself is in `R/model-simplifier.R` if you want to see how the model selection works step by step.
+:::

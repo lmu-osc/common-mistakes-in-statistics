@@ -1,39 +1,58 @@
 ---
 title: "Common Mistakes in Statistics"
-subtitle: "A practical guide to avoiding false-positive findings in your own analyses"
-description: "A self-paced tutorial on the statistical mistakes that most often produce anti-conservative p-values, based on the R script by Wolfgang Forstmeier."
+subtitle: "Recognising and avoiding the analyses that produce false positives"
+description: "A self-paced tutorial working through the statistical mistakes that most often yield anti-conservative p-values, with worked R examples, based on the script by Wolfgang Forstmeier."
 ---
 
-THIS IS YOUR HOME PAGE FILE. DO NOT RENAME OR DELETE THIS FILE.
+Statistical testing is used to distinguish "significant" patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e. effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e. we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.
 
-When writing our tutorial, please adhere to proper nesting of your headers. That is, you should always nest in this order:
-
-```
-title > h2 > h3 > h4 > h5 > h6
-```
-
-where `title` is the `title:` YAML key defined at the top of every Qmd file. Do not use individual `<h1>` or `#` header tags.
+Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in @forstmeier2017.
 
 ## Tutorial Overview
 
-This **self-paced tutorial** is intended to take X hours to complete.
-
-Statistical testing is used to distinguish "significant" patterns from random noise, but there are many ways to accidentally obtain anti-conservative p-values. This tutorial works through the most common and most serious mistakes, using worked R examples, so that you can recognise them both in your own analyses and in published studies.
+This **self-paced tutorial** is intended to take several hours to complete. Each section works through one mistake using a worked example: we first reproduce the mistake in a simulated data set where we know the truth, and only then correct it.
 
 The tutorial is split into the following sections:
 
-1.  [**topic-one**]() talks about the first topic
-2.  [**topic-two**]() discusses the second topic
-3.  ...etc
+1.  [**The multiple testing problem**](multiple-testing/index.qmd) — how automatic model simplification can turn random noise into a convincing minimal model.
+2.  [**Pseudoreplication**](pseudoreplication/index.qmd) — repeated measurements from the same individual, individual differences in slopes, and genetic relatedness: why treating dependent observations as independent inflates your confidence.
+3.  [**Dealing with non-Gaussian data**](non-gaussian-data/index.qmd) — the risks of modelling count data with a Poisson error distribution, and why a Gaussian model is usually the safer choice.
 
-::: {.callout-warning title="Recommended Software"}
+::: {.callout-warning title="Software"}
 This tutorial assumes you have the following software installed:
 
--   R (https://cran.r-project.org/)
--   RStudio (https://posit.co/download/rstudio-desktop/)
+-   [R](https://cran.r-project.org/)
+-   [RStudio](https://posit.co/download/rstudio-desktop/)
 
-If you do not have them yet, follow [these installation instructions](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html). You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector; if not, see https://www.tutorialspoint.com/r/index.htm).
+If you don't have them yet, follow [these installation instructions](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html). You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector). If you don't, visit [this introduction to R](https://www.tutorialspoint.com/r/index.htm).
+:::
 
+## Packages
+
+The tutorial uses the following packages. If any of them are missing, remove the `#` in front of the `install.packages()` line and run it.
+
+```{r}
+#| eval: false
+# install.packages(c("lme4", "lmerTest", "ggplot2", "pedigreemm", "data.table", "magrittr"))
+
+library(lme4)
+library(lmerTest)
+library(ggplot2)
+library(pedigreemm)
+library(data.table)
+library(magrittr)
+```
+
+Each page loads these packages for you, so you only need to install them once.
+
+## How to work through the tutorial
+
+Work through the pages in the order given by the sidebar menu. Each page is self-contained: the code chunks are meant to be read together with the text, and every page can be re-run from top to bottom.
+
+The chunks set random seeds, so the data simulated on your machine is the same as the data used in the text, and the numbers you see will match the numbers quoted in the prose. Wherever you change a seed or a sample size — and you are encouraged to do so — those numbers will change, and that is part of the point.
+
+::: {.callout-note title="Your turn"}
+Many sections end with a prompt to change one of the numbers in the simulation. Run the chunk again and look at how easily a "significant" result can appear out of random noise.
 :::
 
 :::: {.columns}
@@ -51,7 +70,6 @@ If you do not have them yet, follow [these installation instructions](https://ma
 :::
 
 ::: {.column width="47.5%"}
-
 
 ::: {.callout-tip title="Questions about this tutorial?"}
 **If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**

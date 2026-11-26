@@ -1,0 +1,130 @@
+---
+title: "Dealing with Non-Gaussian Data"
+---
+
+```{r}
+#| include: false
+source("../R/setup.R")
+```
+
+Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, "Gaussian", errors) and be pretty safe (see @knief2021). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.
+
+## A Poisson model of latency data
+
+Again we start by reading and plotting some data.
+
+```{r}
+d8 <- read.table("../data/fig-8.txt", sep = "\t", header = TRUE)
+head(d8)
+```
+
+```{r}
+#| fig-cap: "Latency to return to the nest in relation to exploration score."
+#| message: false
+ggplot(d8, aes(x = Exploration_score, y = Latency_min)) +
+  geom_point(size = 2, colour = "dodgerblue4") +
+  # A flat regression line: keep the y-axis the same as in the published figure
+  geom_smooth(method = "lm", colour = "red") +
+  ylim(0, 600) +
+  scale_x_continuous(breaks = seq(-1.5, 1.5, 0.5)) +
+  labs(x = "Exploration score", y = "Latency to return (min)") +
+  theme_osc()
+```
+
+In this example a researcher measured the latency of birds to return to their nest after a disturbance, in relation to some measure of their exploratory behaviour (i.e. a measure of how they behave in some standardized test where they explore a new environment). Although the regression line looks very flat, the relationship was said to be highly significant. A look into the Methods revealed that the latency was modeled as a count of minutes, assuming a Poisson error distribution.
+
+```{r}
+mod_latency1 <- glm(
+  Latency_min ~ Exploration_score,
+  data = d8,
+  family = "poisson"
+)
+summary(mod_latency1)
+```
+
+Indeed, the negative slope of the regression line appears to be `r round(abs(coef(summary(mod_latency1))[2, 3]), 2)` standard errors away from zero (est. `r round(coef(summary(mod_latency1))[2, 1], 5)` ± `r round(coef(summary(mod_latency1))[2, 2], 5)`). This is against all intuition about how significant effects look like.
+
+But wait, I can get this even more significant! Let's model this as a count of seconds by multiplying the minutes with 60.
+
+```{r}
+d8$Latency_seconds <- d8$Latency_min * 60
+head(d8)
+```
+
+```{r}
+mod_latency1s <- glm(
+  Latency_seconds ~ Exploration_score,
+  data = d8,
+  family = "poisson"
+)
+summary(mod_latency1s)
+```
+
+Now we are even `r round(abs(coef(summary(mod_latency1s))[2, 3]), 2)` standard errors away from zero! What a great tool for producing significant results.
+
+## Over-dispersion, and what to do about it
+
+But let's try to be realistic. We log-transform the dependent variable to approach a normal distribution and then use a model with Gaussian errors.
+
+```{r}
+#| fig-cap: "Distribution of the log-transformed latencies."
+hist(
+  log(d8$Latency_min),
+  main = "",
+  xlab = "log(latency in min)"
+)
+```
+
+```{r}
+mod_latency2 <- glm(
+  log(Latency_min) ~ Exploration_score,
+  data = d8,
+  family = "gaussian"
+)
+summary(mod_latency2)
+```
+
+The p-value of `r fmt_p(coef(summary(mod_latency2))[2, 4])` fits much better to the shallow regression line.
+
+The problem with count data is that these usually do not meet the criteria of a Poisson process. Instead, counts are typically over-dispersed (i.e. with more extreme values than expected). Under a Poisson distribution, with a mean of about 100 min, the data should range from about 75 to 130 min. Cases like `r max(d8$Latency_min)` min (top left of the plot) should not occur, and hence are given an extreme weight (in terms of evidence), and this gets worse if we take the even larger counts in seconds.
+
+To account for the over-dispersion in the count data, there are two ways. If you have no random effects (hence a `glm`) you can just write `"quasipoisson"` instead of `"poisson"`.
+
+```{r}
+mod_latency3 <- glm(
+  Latency_min ~ Exploration_score,
+  data = d8,
+  family = "quasipoisson"
+)
+summary(mod_latency3)
+```
+
+This gives essentially the same p-value (p = `r fmt_p(coef(summary(mod_latency3))[2, 4])`) as the Gaussian model above.
+
+If you have random effects (hence using `glmer`) you can instead add another random effect that has as many levels as you have rows in your data sheet. This is called an "observation-level random effect" (OLRE). So we add such a column to our data sheet.
+
+```{r}
+d8$ObsvID <- 1:nrow(d8)
+head(d8)
+```
+
+And then we fit this column (`ObsvID`) as a random effect in our Poisson model.
+
+```{r}
+mod_latency4 <- glmer(
+  Latency_min ~ Exploration_score + (1 | ObsvID),
+  data = d8,
+  family = "poisson"
+)
+summary(mod_latency4)
+```
+
+Again, we get a reasonable p-value (p = `r fmt_p(coef(summary(mod_latency4))[2, 4])`).
+
+::: {.callout-tip title="Lesson 3"}
+The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see @knief2021) yield the same conclusion? If not, better don't trust the Poisson model!
+:::
+
+::: {.callout-note title="Your turn"}
+Remove the single longest latency from the data (`d8[-which.max(d8$Latency_min), ]`) and refit the Poisson model and the Gaussian model on the log-transformed latencies. Which of the two conclusions is more sensitive to that one observation, and why? Then multiply all latencies by 60 again and check the p-values of the two Poisson models: by how much did the evidence for the effect change?
+:::

@@ -34,13 +34,12 @@ website:
     contents:
       - text: "Overview"
         href: index.qmd
-      # Add one entry per tutorial section here once the tutorial pages exist, e.g.
-      # - section: "TOPIC 1"
-      #   href: topic-one/index.qmd
-      #   contents:
-      #     - href: topic-one/page-one.qmd
-      #       text: Example of an Overriden Title
-      #     - href: topic-one/page-two.qmd
+      - text: "Multiple Testing"
+        href: multiple-testing/index.qmd
+      - text: "Pseudoreplication"
+        href: pseudoreplication/index.qmd
+      - text: "Non-Gaussian Data"
+        href: non-gaussian-data/index.qmd
 # End Website
 
 # Begin Includes
