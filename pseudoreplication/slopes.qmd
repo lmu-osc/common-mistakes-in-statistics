@@ -1,0 +1,187 @@
+---
+title: "Random slopes"
+---
+
+```{r}
+#| include: false
+source("../R/setup.R")
+```
+
+The previous page dealt with pseudoreplication in intercepts: individuals that differ in their mean value. This page deals with a harder case, where individuals differ in their *slopes*, i.e. in how the dependent variable changes in response to another variable. Here it is not a matter of repeated measurements that you can simply count, but the same inflation of confidence applies.
+
+## The data: egg mass and laying order
+
+This example is a real data set. Let's load data on egg mass in relation to a treatment, with 5 eggs per female.
+
+```{r}
+d45 <- read.table("../data/fig-4-5.txt", sep = "\t", header = TRUE)
+
+# Female ID and treatment are stored as numbers, but should be treated as factors
+d45$Female_ID <- as.factor(d45$Female_ID)
+d45$Trt <- as.factor(d45$Trt)
+
+head(d45)
+```
+
+```{r}
+#| fig-cap: "Egg mass of the 5 eggs laid by each of 12 females, in the two treatment groups."
+ggplot(d45, aes(x = Female_ID, y = Egg_mass, colour = Trt)) +
+  geom_point(size = 2) +
+  labs(x = "Female ID", y = "Egg mass") +
+  scale_colour_manual(
+    values = c("1" = "blue", "2" = "orange"),
+    labels = c("Reduced", "Enhanced"),
+    name = "Treatment"
+  ) +
+  theme_osc()
+```
+
+The plot illustrates that we have 5 eggs per female, and two times 6 females belonging to the two treatment groups.
+
+## A random intercept is not enough
+
+We want to test whether the treatment had an effect on egg mass. If we forget that the data is pseudoreplicated, and that we do not have 30 independent eggs of each type, but rather 6 females of each type, the following incorrect model shows a significant treatment effect.
+
+```{r}
+mod_egg1 <- lm(Egg_mass ~ Trt, data = d45)
+summary(mod_egg1)
+```
+
+The eggs of the enhanced treatment are `r round(coef(mod_egg1)[2], 3)` heavier on average, with p = `r fmt_p(coef(summary(mod_egg1))[2, 4])`.
+
+When we specify `Female_ID` as a random intercept effect, the significance is gone.
+
+```{r}
+mod_egg2 <- lmer(Egg_mass ~ Trt + (1 | Female_ID), data = d45)
+summary(mod_egg2)
+```
+
+The estimate of the treatment effect is unchanged (`r round(fixef(mod_egg2)[2], 3)`), but its standard error has more than doubled (`r round(coef(summary(mod_egg2))[2, 2], 3)` instead of `r round(coef(summary(mod_egg1))[2, 2], 3)`), and the p-value is now `r fmt_p(coef(summary(mod_egg2))[2, 5])`.
+
+Note the random-effects structure of the model: about half of the variance is explained by female identity.
+
+```{r}
+var_egg2 <- as.data.frame(VarCorr(mod_egg2))
+names(var_egg2$vcov) <- var_egg2$grp
+round(var_egg2$vcov / sum(var_egg2$vcov), 3)
+```
+
+Maybe we failed to see a treatment effect on egg mass because we ignored information about the order in which the 5 eggs of each female were laid. So let's plot egg size in relation to laying order.
+
+```{r}
+#| fig-cap: "Egg mass in relation to laying order, with a regression line per treatment group."
+#| message: false
+ggplot(d45, aes(x = Laying_order, y = Egg_mass, colour = Trt)) +
+  geom_point(size = 2) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Laying order", y = "Egg mass") +
+  scale_colour_manual(
+    values = c("1" = "blue", "2" = "orange"),
+    labels = c("Reduced", "Enhanced"),
+    name = "Treatment"
+  ) +
+  theme_osc()
+```
+
+The plot suggests that egg mass was fairly constant over the laying sequence in the "Reduced" treatment group, while egg mass increased over the sequence in the "Enhanced" group. Let's test whether the interaction between treatment and laying sequence is significant.
+
+```{r}
+mod_egg3 <- lmer(Egg_mass ~ Trt * Laying_order + (1 | Female_ID), data = d45)
+summary(mod_egg3)
+```
+
+The model suggests that the slopes are significantly different (p = `r fmt_p(coef(summary(mod_egg3))[4, 5])`).
+
+Note the random-effects structure: we have accounted for the fact that females have different intercepts (i.e. lay eggs of different mean size), but is this sufficient, if our interest lies in a slope of change of egg mass over the laying sequence? Let's plot what each of the 12 females did in this respect.
+
+```{r}
+#| fig-cap: "Egg mass in relation to laying order, with a regression line for each female (thin) and for each treatment group (thick)."
+#| message: false
+ggplot(d45, aes(x = Laying_order, y = Egg_mass, colour = Trt)) +
+  geom_point(size = 2) +
+  geom_smooth(aes(group = Female_ID), method = "lm", se = FALSE) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 1.5) +
+  labs(x = "Laying order", y = "Egg mass") +
+  scale_colour_manual(
+    values = c("1" = "blue", "2" = "orange"),
+    labels = c("Reduced", "Enhanced"),
+    name = "Treatment"
+  ) +
+  theme_osc()
+```
+
+Seeing it this way, you may wonder whether the 6 slopes in orange are in fact steeper than the 6 slopes in blue.
+
+## Extracting one slope per female
+
+Hence, let's extract the 12 regression slopes manually. We create a data set with one row per female, with their appropriate treatment.
+
+```{r}
+d45_F <- unique(d45[, c("Female_ID", "Trt")]) # one line per female
+d45_F$slope <- NA
+d45_F
+```
+
+We then calculate the slope for female 1.
+
+```{r}
+mod_F1 <- lm(Egg_mass ~ Laying_order, data = d45[d45$Female_ID == "1", ])
+summary(mod_F1)
+```
+
+And we add her value to the data set.
+
+```{r}
+summary(mod_F1)$coeff[2, 1]
+d45_F$slope[1] <- summary(mod_F1)$coeff[2, 1]
+d45_F
+```
+
+Using a loop, we now do this for each female.
+
+```{r}
+for (i in 1:12) {
+  j <- as.character(i)
+
+  mod_F <- lm(Egg_mass ~ Laying_order, data = d45[d45$Female_ID == j, ])
+
+  d45_F$slope[i] <- summary(mod_F)$coeff[2, 1]
+}
+
+d45_F
+```
+
+Now let's compare the female slopes between treatment groups.
+
+```{r}
+summary(lm(slope ~ Trt, data = d45_F))
+```
+
+This is like doing a t-test of 6 vs 6 slopes, and it is clearly non-significant (p = `r fmt_p(coef(summary(lm(slope ~ Trt, data = d45_F)))[2, 4])`) compared to the p = `r fmt_p(coef(summary(mod_egg3))[4, 5])` we had before. What was wrong with that random intercept model?
+
+```{r}
+mod_egg3 <- lmer(Egg_mass ~ Trt * Laying_order + (1 | Female_ID), data = d45)
+summary(mod_egg3)
+```
+
+## The random slope model
+
+Note that our interest lies in egg mass slopes over the laying sequence (whether they increase or decrease), and this is not the same as variation in intercepts (generally large or small eggs). Given this interest in whether the treatment affected those slopes (the interaction term), we need to allow each female to have a random slope of change, as this may be a physiological peculiarity that just varies widely between females and that is not affected by the treatment. So let's specify a random slope model. While `(1 | Female_ID)` gives each female a random intercept, `(Laying_order | Female_ID)` gives each female a random intercept and a random slope over the laying order.
+
+```{r}
+mod_egg4 <- lmer(
+  Egg_mass ~ Trt * Laying_order + (Laying_order | Female_ID),
+  data = d45
+)
+summary(mod_egg4)
+```
+
+This model shows that the above t-test (p = `r fmt_p(coef(summary(lm(slope ~ Trt, data = d45_F)))[2, 4])`) was correct, and that the treatment did not affect the female slopes (p = `r fmt_p(coef(summary(mod_egg4))[4, 5])`).
+
+::: {.callout-tip title="Lesson 2C"}
+Sometimes pseudoreplication lies in slopes rather than intercepts, i.e. individuals differ not in their mean value of the dependent variable (*y*) but rather in how the dependent variable changes in response to another variable (*x*). This variable *x* may be continuous or just consist of two conditions (environment 1 vs. 2). A random slope model accounts for the fact that individuals differ in their response to *x*, and this may be necessary to consider as soon as you have 3 or more values per individual. More generally, failing to see the true structure of dependencies yields much spurious significance. There is a large body of literature reporting significant treatment by laying order interactions — most likely a huge collection of false-positive findings.
+:::
+
+::: {.callout-note title="Your turn"}
+Fit the random slope model with the random intercept dropped, `Egg_mass ~ Trt * Laying_order + (0 + Laying_order | Female_ID)`, and compare the p-value of the interaction with the two models above. Then go back to `mod_egg3` and look at the degrees of freedom that `lmerTest` reports for the interaction term. What are those degrees of freedom counting, and how does that relate to the number of females in the experiment?
+:::

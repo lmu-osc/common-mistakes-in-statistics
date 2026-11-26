@@ -1,0 +1,130 @@
+---
+title: "Genetic relatedness"
+---
+
+```{r}
+#| include: false
+source("../R/setup.R")
+```
+
+Here is an example that shows that controlling for pseudoreplication can be quite a challenge. So far, the dependency was a repeated measurement of the same individual, which we could see in the data table. Here it is shared ancestry: individuals that are related to each other resemble each other, so their data points are not independent either.
+
+Let's begin by reading and plotting the data.
+
+```{r}
+d7 <- read.table("../data/fig-7.txt", sep = "\t", header = TRUE)
+head(d7)
+tail(d7)
+```
+
+## Genotype and family
+
+```{r}
+#| fig-cap: "Courtship rate of male zebra finches in relation to the number of copies of allele ESR1_10."
+#| message: false
+ggplot(d7, aes(x = ESR_10, y = Courtship_rate)) +
+  geom_jitter(width = 0.25, colour = "dodgerblue4") +
+  geom_smooth(method = "lm", colour = "red") +
+  scale_x_continuous(
+    breaks = c(0, 1, 2),
+    labels = c("0\n\n", "1\nheterozygous", "2\nhomozygous")
+  ) +
+  labs(x = "Number of copies of allele ESR1_10", y = "Residual courtship rate") +
+  theme_osc()
+```
+
+Here we look at an association between genotype (at the locus of the estrogen receptor) and phenotype (courtship behaviour) of male zebra finches (N = `r nrow(d7)`). Males that have one or two copies of a certain allele sing at a higher rate. Given the large number of males that have been measured, the effect appears highly significant.
+
+```{r}
+# glm() with the default Gaussian family is identical to lm()
+mod_song1 <- glm(Courtship_rate ~ ESR_10, data = d7)
+summary(mod_song1)
+```
+
+However, all these males come from the same captive population (comprising 8 generations), and families in which the ESR1_10 allele is more common may just happen to have (other) genes that lead to a high courtship rate. Let's see whether adding `Family_ID` as a random effect makes a difference.
+
+```{r}
+mod_song2 <- lmer(Courtship_rate ~ ESR_10 + (1 | Family_ID), data = d7)
+summary(mod_song2)
+```
+
+In this model, `Family_ID` is defined as the joint identities of the parents. This random effect has `r length(unique(d7$Family_ID))` levels, and hence it groups together on average 2-3 brothers in a family, and indeed this explains some variance (`r round(as.data.frame(VarCorr(mod_song2))$vcov[1], 4)`). Accordingly, the effect is now estimated to be somewhat smaller (`r round(fixef(mod_song2)[2], 5)` instead of `r round(coef(mod_song1)[2], 5)`) and with larger uncertainty (standard error `r round(coef(summary(mod_song2))[2, 2], 5)` instead of `r round(coef(summary(mod_song1))[2, 2], 5)`), leading to a larger p-value than before (p = `r fmt_p(coef(summary(mod_song2))[2, 5])`).
+
+## The full pedigree
+
+Still, this does not take into account the resemblance between father and son, or other forms of relatedness. To get this right, we need to fit the entire 8-generations pedigree of this population (comprising 3404 birds).
+
+```{r}
+#| eval: false
+library(pedigreemm)
+
+ped <- read.table(
+  "../data/pedigree-3404-seewiesen.txt",
+  header = TRUE,
+  sep = "\t",
+  na.strings = "NA"
+)
+tail(ped)
+
+# Link the pedigree information to the data table
+ped_mm <- pedigree(
+  sire = as.character(ped$MID),
+  dam = as.character(ped$FID),
+  label = as.character(ped$Animal)
+)
+all.data <- merge(d7, ped, by.x = "Animal", by.y = "Animal")
+all.data$Animal <- factor(all.data$Animal)
+```
+
+Now we can run the `pedigreemm` model. Depending on your computer this might take time (3 min on the author's laptop).
+
+```{r}
+#| eval: false
+mod_song3 <- pedigreemm(
+  Courtship_rate ~ ESR_10 + (1 | Animal),
+  pedigree = list(Animal = ped_mm),
+  data = all.data,
+  verbose = TRUE,
+  na.action = na.exclude,
+  control = lmerControl(
+    check.nobs.vs.nlev = "ignore",
+    check.nobs.vs.nRE = "ignore",
+    check.nobs.vs.rankZ = "ignore"
+  )
+)
+summary(mod_song3)
+```
+
+::: {.callout-note title="A slow model, and a package from the archive"}
+The two chunks above are not evaluated when this page is built: the pedigree model takes several minutes to fit, and `pedigreemm` is no longer on CRAN (it is available from the [CRAN archive](https://cran.r-project.org/src/contrib/Archive/pedigreemm/), and it also needs to be compiled). The numbers quoted below come from a single run of the model on the full data set, so run the chunks yourself to see them reproduced.
+:::
+
+You can see that the estimated effect (per copy of ESR1_10) has decreased further (0.25852, previously 0.32662, initially 0.39830), suggesting that more of the variance is attributed to chance differences between families, and less variance to the ESR1 gene. The standard error did not increase further since the previous model, but the t-value has decreased (2.896, previously 3.64, initially 4.703), and now corresponds to a p-value of about 0.004, which is far less compelling than initially.
+
+Note the useful `pnorm()` function, which allows you to calculate p-values from t-values (assuming infinite degrees of freedom, which is somewhat anti-conservative). If your N is small, you should instead use something like `pt()`.
+
+```{r}
+2 * (1 - pnorm(2.896))
+2 * (pt(abs(2.896), lower.tail = FALSE, df = 20))
+```
+
+## Heritability as a side effect
+
+A cool side effect of `pedigreemm` is that you can estimate the heritability of the trait (courtship rate).
+
+```{r}
+#| eval: false
+varcorsmod <- c(VarCorr(mod_song3)$Animal, attr(VarCorr(mod_song3), "sc")^2)
+h2.mod <- varcorsmod / sum(varcorsmod)
+h2.mod
+```
+
+Hence, we estimate heritability from how much of the total variance can be explained by relatedness in the pedigree. Here, this is 36.4%, the remaining 63.6% is residual variance.
+
+::: {.callout-tip title="Lesson 2D"}
+Non-independence of data points may sometimes be hard to account for completely. Besides relatedness of individuals (causing non-independence in heritable traits), there is often spatial or temporal autocorrelation in the data. All these dependencies can be modeled, but this is challenging and rarely done perfectly. Note that, in the wild, we normally would not have such pedigree information. Hence p-values often remain anti-conservative, and this explains in part the difficulties in replicating findings.
+:::
+
+::: {.callout-note title="Your turn"}
+Look at the three models side by side: the Gaussian `glm()`, the model with `Family_ID` as a random effect, and the pedigree model. The estimate shrinks and the p-value grows with each step, because each step removes a way in which the data points could be more similar than independent observations. What other forms of relatedness or shared environment can you think of in a captive population that none of the three models accounts for?
+:::

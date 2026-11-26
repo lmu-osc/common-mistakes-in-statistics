@@ -1,0 +1,120 @@
+---
+title: "Repeated measures"
+---
+
+```{r}
+#| include: false
+source("../R/setup.R")
+```
+
+The simplest case of pseudoreplication is the one you can count: each individual is measured several times, and the repeated measurements are treated as if they came from independent individuals.
+
+## Getting the basic idea
+
+Let's create two samples (groups A and B) of 10 human height measurements, that are drawn from the same (!) normal distribution with a mean of 165 and a standard deviation of 10.
+
+```{r}
+set.seed(20220721)
+
+sample1 <- data.frame(
+  Group = rep("A", 10),
+  IndID = 1:10,
+  Height = rnorm(n = 10, mean = 165, sd = 10)
+)
+
+sample2 <- data.frame(
+  Group = rep("B", 10),
+  IndID = 11:20,
+  Height = rnorm(n = 10, mean = 165, sd = 10)
+)
+
+dataset <- rbind(sample1, sample2)
+head(dataset)
+```
+
+```{r}
+#| fig-cap: "Height of the 20 individuals in the two groups."
+boxplot(Height ~ Group, data = dataset, xlab = "Group", ylab = "Height (cm)", las = 1)
+```
+
+Due to sampling noise, the two groups A and B will never be identical. Let's test whether the average height differs significantly between A and B.
+
+```{r}
+model1 <- lm(Height ~ Group, data = dataset)
+summary(model1)
+```
+
+In the model output, the intercept represents Group A (on average `r round(coef(model1)[1], 2)` cm) and group B differs from that by `r round(coef(model1)[2], 3)` cm (being shorter). Yet, the difference is clearly non-significant (p = `r fmt_p(coef(summary(model1))[2, 4])`).
+
+Now, the researchers decide that there is too much noise in the data, that prevents them from seeing the truth that B is in fact shorter. To increase precision, the researchers hence measure each person 10 times. For now, let's assume that the 10 repeated measures turn out exactly the same. So we essentially copy the same data 10 times into a large table that contains all 20 × 10 = 200 measurements.
+
+```{r}
+dataset10 <- rbind(
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset,
+  dataset
+)
+
+# A more elegant way to write this: do.call("rbind", replicate(10, dataset, simplify = FALSE))
+nrow(dataset10)
+```
+
+Now we test again whether the average height is different between the groups, with each individual measured 10 times (identical values!).
+
+```{r}
+model2 <- lm(Height ~ Group, data = dataset10)
+summary(model2)
+```
+
+Note that the parameter estimates are still the same (`r round(coef(model2)[1], 2)` and `r round(coef(model2)[2], 3)`), but the standard errors have become much smaller (from `r round(coef(summary(model1))[2, 2], 3)` to `r round(coef(summary(model2))[2, 2], 3)`), i.e. we appear to have much more confidence. Hence the same difference of `r round(abs(coef(model2)[2]), 3)` cm is now judged as highly significant (p = `r fmt_p(coef(summary(model2))[2, 4])`).
+
+This is because the model assumes that there are N = 100 independent samples in each group, and with such a high N, a difference of `r round(abs(coef(model2)[2]), 3)` cm would not easily arise by chance. Nothing was gained, though: we measured the same 20 people, we just wrote each measurement down ten times.
+
+::: {.callout-tip title="Lesson 2A"}
+Note the meaning of the term "pseudoreplication", in contrast to having truly independent samples only. The assumption of independence of data points is being violated. With pseudoreplication, p-values become simply incorrect: standard errors (and confidence intervals) are too small, and confidence in the difference is too high.
+:::
+
+## A more realistic example: measurement error
+
+So far we assumed that the 10 repeated measures are identical, which of course they never are. Let's add a little bit of measurement error to each measurement (with a mean of 0 and a standard deviation of 0.5 cm).
+
+```{r}
+dataset10$SmallNoise <- rnorm(200, 0, 0.5)
+dataset10$HeightWithSmallNoise <- dataset10$Height + dataset10$SmallNoise
+head(dataset10)
+```
+
+Again we test whether the average height differs between the groups, where each individual was measured 10 times with some error.
+
+```{r}
+model3 <- lm(HeightWithSmallNoise ~ Group, data = dataset10)
+summary(model3)
+```
+
+Note that the estimates have changed slightly (compared to the previous model) due to the added noise, but the conclusions are the same (p = `r fmt_p(coef(summary(model3))[2, 4])`).
+
+Now, in such realistic data sets, we can start specifying how the data points are non-independent. We specify individual identity (`IndID`) as a random effect in a mixed-effects model, thereby allowing each individual to have its own average phenotype ("random intercepts").
+
+```{r}
+model4 <- lmer(HeightWithSmallNoise ~ Group + (1 | IndID), data = dataset10)
+summary(model4)
+```
+
+Note that this gets us back to the correct p-value (p = `r fmt_p(summary(model4)$coefficients[2, 5])`), very close to the one we had before adding replicates. Note from the output on random effects that nearly all variance is explained by `IndID` (`r round(as.data.frame(VarCorr(model4))$vcov[1], 2)`) compared to the residual (`r signif(as.data.frame(VarCorr(model4))$vcov[2], 2)`), which is the measurement error that we added to each value of height.
+
+The mixed-effects model does here exactly what the study design calls for: it treats the 10 measurements of a person as repeated observations of that person, rather than as 10 independent people.
+
+::: {.callout-tip title="Lesson 2B"}
+Fitting individual ID as a random intercept takes care of the repeated measurements per individual and restores the correct p-value.
+:::
+
+::: {.callout-note title="Your turn"}
+Increase the measurement error from 0.5 cm to 5 cm and see what happens to the p-value of the mixed-effects model. Then remove the random intercept again, so that the repeated measurements are treated as independent, and compare the two p-values. Which of the two models would you report, and why?
+:::

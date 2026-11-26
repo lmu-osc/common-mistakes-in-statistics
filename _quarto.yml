@@ -36,8 +36,16 @@ website:
         href: index.qmd
       - text: "Multiple Testing"
         href: multiple-testing/index.qmd
-      - text: "Pseudoreplication"
-        href: pseudoreplication/index.qmd
+      - section: "Pseudoreplication"
+        contents:
+          - text: "Overview"
+            href: pseudoreplication/index.qmd
+          - text: "Repeated measures"
+            href: pseudoreplication/repeated-measures.qmd
+          - text: "Random slopes"
+            href: pseudoreplication/slopes.qmd
+          - text: "Genetic relatedness"
+            href: pseudoreplication/genetic-relatedness.qmd
       - text: "Non-Gaussian Data"
         href: non-gaussian-data/index.qmd
 # End Website
