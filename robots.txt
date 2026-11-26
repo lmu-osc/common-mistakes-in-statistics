@@ -1,0 +1,1 @@
+Sitemap: https://lmu-osc.github.io/common-mistakes-in-statistics/sitemap.xml
