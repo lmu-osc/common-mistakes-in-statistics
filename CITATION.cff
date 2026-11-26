@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you refer to this tutorial, please cite it as below."
+authors:
+  - family-names: "Forstmeier"
+    given-names: "Wolfgang"
+    affiliation: "LMU Open Science Center"
+  - family-names: "Pei"
+    given-names: "Yifan"
+    affiliation: "LMU Open Science Center"
+  - family-names: "Ihle"
+    given-names: "Malika"
+    affiliation: "LMU Open Science Center"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add ORCID iDs once available
+title: "Common Mistakes in Statistics"
+version: 0.0.1
+# doi: "DOI_HERE_AFTER_GENERATED"  # add once a Zenodo DOI exists
+date-released: 2022-09-27
+repository-code: "https://github.com/lmu-osc/common-mistakes-in-statistics"
+url: "https://lmu-osc.github.io/common-mistakes-in-statistics/"
