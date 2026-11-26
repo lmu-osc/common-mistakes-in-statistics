@@ -1,0 +1,66 @@
+# Begin Project
+project:
+  type: tutorial-template
+  # FYI: the tutorial-template project type is defined in the lmu-osc/tutorial-template extension
+# End Project
+
+# Begin Website
+repo-url: https://github.com/lmu-osc/common-mistakes-in-statistics
+website:
+  title: "Common Mistakes in Statistics"
+  page-footer:
+    border: false
+    center: © 2022 Wolfgang Forstmeier, Yifan Pei, Malika Ihle. Published by LMU Open Science Center. Licensed under CC BY-SA 4.0.
+  repo-url: https://github.com/lmu-osc/common-mistakes-in-statistics
+
+  navbar:
+    right:
+      - about.qmd
+    left:
+      - href: index.qmd
+        text: Home
+    tools:
+      - icon: github
+        menu:
+          - text: Source Code
+            href: https://github.com/lmu-osc/common-mistakes-in-statistics
+          - text: Report a Bug
+            href: https://github.com/lmu-osc/common-mistakes-in-statistics/issues
+      - icon: house-heart
+        url: https://www.osc.lmu.de/
+
+  sidebar:
+    style: "docked"
+    contents:
+      - text: "Overview"
+        href: index.qmd
+      # Add one entry per tutorial section here once the tutorial pages exist, e.g.
+      # - section: "TOPIC 1"
+      #   href: topic-one/index.qmd
+      #   contents:
+      #     - href: topic-one/page-one.qmd
+      #       text: Example of an Overriden Title
+      #     - href: topic-one/page-two.qmd
+# End Website
+
+# Begin Includes
+include-in-header:
+  - file: matomo-analytics.html
+# End Includes
+
+# Begin Format
+# use only if needed. the default format for `tutorial-template` projects is tutorial-template-html+tutorial
+# we recommend just extending the definition below if you need to make format changes
+format:
+  tutorial-template-html+tutorial:
+    css:
+      - footer/footer-style.css
+    include-after-body:
+      - file: footer/footer.html
+# End Format
+
+# Begin Editor
+editor: source
+# End Editor
+
+bibliography: references.bib
