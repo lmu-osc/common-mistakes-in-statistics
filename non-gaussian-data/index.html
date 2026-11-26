@@ -497,7 +497,7 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 </header>
 
 
-<p>Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, “Gaussian”, errors) and be pretty safe (see <span class="citation" data-cites="knief2021">Knief and Forstmeier (<a href="#ref-knief2021" role="doc-biblioref">2021</a>)</span>). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.</p>
+<p>Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, “Gaussian”, errors) and be pretty safe (see <span class="citation" data-cites="knief2021">(<a href="#ref-knief2021" role="doc-biblioref">Knief and Forstmeier 2021</a>)</span>). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.</p>
 <section id="a-poisson-model-of-latency-data" class="level2">
 <h2 class="anchored" data-anchor-id="a-poisson-model-of-latency-data">A Poisson model of latency data</h2>
 <p>Again we start by reading and plotting some data.</p>
@@ -752,7 +752,7 @@ Explrtn_scr 0.123 </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see <span class="citation" data-cites="knief2021">Knief and Forstmeier (<a href="#ref-knief2021" role="doc-biblioref">2021</a>)</span>) yield the same conclusion? If not, better don’t trust the Poisson model!</p>
+<p>The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see <span class="citation" data-cites="knief2021">(<a href="#ref-knief2021" role="doc-biblioref">Knief and Forstmeier 2021</a>)</span>) yield the same conclusion? If not, better don’t trust the Poisson model!</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -777,7 +777,7 @@ Explrtn_scr 0.123 </code></pre>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-knief2021" class="csl-entry" role="listitem">
-Knief, Ulrich, and Wolfgang Forstmeier. 2021. <span>“Violating the Normality Assumption May Be the Lesser of Two Evils.”</span> <em>Behavior Research Methods</em> 53 (6): 2576–90. <a href="https://doi.org/10.3758/s13428-021-01554-0">https://doi.org/10.3758/s13428-021-01554-0</a>.
+Knief, Ulrich, and Wolfgang Forstmeier. 2021. <span>“Violating the Normality Assumption May Be the Lesser of Two Evils.”</span> <em>Behavior Research Methods</em> 53 (6): 2576–90. <a href="https://doi.org/10.3758/s13428-021-01587-5">https://doi.org/10.3758/s13428-021-01587-5</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1399,7 +1399,7 @@ Knief, Ulrich, and Wolfgang Forstmeier. 2021. <span>“Violating the Normality A
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../R/setup.R"</span>)</span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, "Gaussian", errors) and be pretty safe (see @knief2021). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>Finally, one should know about the risks of modelling count data. Good news first: if your data is not normally distributed you can still continue as usual (assuming normally distributed, "Gaussian", errors) and be pretty safe (see <span class="co">[</span><span class="ot">@knief2021</span><span class="co">]</span>). However, if you instead try to model count data with a Poisson error distribution you should be aware that this is very risky.</span>
 <span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## A Poisson model of latency data</span></span>
 <span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a></span>
@@ -1514,7 +1514,7 @@ Knief, Ulrich, and Wolfgang Forstmeier. 2021. <span>“Violating the Normality A
 <span id="cb19-144"><a href="#cb19-144" aria-hidden="true" tabindex="-1"></a>Again, we get a reasonable p-value (p = <span class="in">`r fmt_p(coef(summary(mod_latency4))[2, 4])`</span>).</span>
 <span id="cb19-145"><a href="#cb19-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-146"><a href="#cb19-146" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Lesson 3"}</span>
-<span id="cb19-147"><a href="#cb19-147" aria-hidden="true" tabindex="-1"></a>The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see @knief2021) yield the same conclusion? If not, better don't trust the Poisson model!</span>
+<span id="cb19-147"><a href="#cb19-147" aria-hidden="true" tabindex="-1"></a>The use of non-Gaussian models (especially Poisson models) should always ring an alarm bell! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see <span class="co">[</span><span class="ot">@knief2021</span><span class="co">]</span>) yield the same conclusion? If not, better don't trust the Poisson model!</span>
 <span id="cb19-148"><a href="#cb19-148" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb19-149"><a href="#cb19-149" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-150"><a href="#cb19-150" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Your turn"}</span>

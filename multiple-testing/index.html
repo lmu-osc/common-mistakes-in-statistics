@@ -498,7 +498,7 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 
 
 <p>Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p &lt; 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of “giving the data a second chance”, such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such “playing with data until reaching significance” is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.</p>
-<p>Yet what is sometimes overlooked is what we called “cryptic multiple hypothesis testing” during model selection <span class="citation" data-cites="forstmeier2011">(<a href="#ref-forstmeier2011" role="doc-biblioref">Forstmeier and Schielzeth 2011</a>)</span>. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e.&nbsp;too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be “the perfect crime” that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.</p>
+<p>Yet what is sometimes overlooked is what we called “cryptic multiple hypothesis testing” during model selection <span class="citation" data-cites="forstmeier2010">(<a href="#ref-forstmeier2010" role="doc-biblioref">Forstmeier and Schielzeth 2010</a>)</span>. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e.&nbsp;too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be “the perfect crime” that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.</p>
 <section id="simulating-model-selection" class="level2">
 <h2 class="anchored" data-anchor-id="simulating-model-selection">Simulating model selection</h2>
 <p>Let us assume we have 30 observations and 6 predictors, and that all values are drawn from a normal distribution.</p>
@@ -636,7 +636,11 @@ F-statistic: 4.822 on 9 and 20 DF,  p-value: 0.001647
 
 Your simplest best-fit model is: Y~1+A+B+C+E+F+A:B+A:C+C:E+E:F</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>minimal_model_10 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>minimal_model_10 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">10</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -656,7 +660,11 @@ Residual standard error: 0.8669 on 29 degrees of freedom
 
 Your simplest best-fit model is: Y~1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>minimal_model_11 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>minimal_model_11 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">11</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -695,7 +703,11 @@ F-statistic:   5.5 on 17 and 12 DF,  p-value: 0.002306
 
 Your simplest best-fit model is: Y~1+A+B+C+D+E+F+A:B+A:C+A:D+A:E+A:F+B:C+B:D+B:F+C:D+C:F+D:F</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>minimal_model_12 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>minimal_model_12 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">12</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -759,8 +771,8 @@ Your simplest best-fit model is: Y~1</code></pre>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-forstmeier2011" class="csl-entry" role="listitem">
-Forstmeier, Wolfgang, and Holger Schielzeth. 2011. <span>“Cryptic Multiple Hypotheses Testing in Linear Models: Overestimated Effect Sizes and the Winner’s Curse.”</span> <em>Behavioral Ecology and Sociobiology</em> 65 (1): 47–55. <a href="https://doi.org/10.1007/s00265-010-1029-6">https://doi.org/10.1007/s00265-010-1029-6</a>.
+<div id="ref-forstmeier2010" class="csl-entry" role="listitem">
+Forstmeier, Wolfgang, and Holger Schielzeth. 2010. <span>“Cryptic Multiple Hypotheses Testing in Linear Models: Overestimated Effect Sizes and the Winner’s Curse.”</span> <em>Behavioral Ecology and Sociobiology</em> 65 (1): 47–55. <a href="https://doi.org/10.1007/s00265-010-1038-5">https://doi.org/10.1007/s00265-010-1038-5</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1385,9 +1397,9 @@ Forstmeier, Wolfgang, and Holger Schielzeth. 2011. <span>“Cryptic Multiple Hyp
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../R/setup.R"</span>)</span>
 <span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p &lt; 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of "giving the data a second chance", such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such "playing with data until reaching significance" is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>Multiple hypothesis testing (and failing to realize that one did numerous tests before finding something significant) is a major source of false-positive findings. If you conduct 20 tests, one of them should be significant at p <span class="sc">\&lt;</span> 0.05 anyway. Hence, it is essential to keep track of how many tests were conducted, which includes many variants of "giving the data a second chance", such as adding more data, adding covariates, categorizing variables, transforming variables, removing outliers, removing a treatment category etc. Such "playing with data until reaching significance" is known as p-hacking, and this is so well-known (and frowned upon) that we do not need to cover this here.</span>
 <span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>Yet what is sometimes overlooked is what we called "cryptic multiple hypothesis testing" during model selection <span class="co">[</span><span class="ot">@forstmeier2011</span><span class="co">]</span>. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e. too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be "the perfect crime" that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>Yet what is sometimes overlooked is what we called "cryptic multiple hypothesis testing" during model selection <span class="co">[</span><span class="ot">@forstmeier2010</span><span class="co">]</span>. Below, you will experience a drastic example, which works so well because the initial full model is massively over-fitted (i.e. too many predictors for just a few data points). Such over-fitting can be considered a statistical crime. Yet, it may be "the perfect crime" that leaves no traces, if you do not honestly report how you arrived at your minimal model. Often people have just presented the minimal model and have claimed that these results confirm their initial hypotheses.</span>
 <span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simulating model selection</span></span>
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
@@ -1428,32 +1440,44 @@ Forstmeier, Wolfgang, and Holger Schielzeth. 2011. <span>“Cryptic Multiple Hyp
 <span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a>minimal_model_8 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">8</span>)</span>
 <span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a>minimal_model_9 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">9</span>)</span>
-<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a>minimal_model_10 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">10</span>)</span>
-<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a>minimal_model_11 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">11</span>)</span>
-<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a>minimal_model_12 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(<span class="at">N_OBS =</span> <span class="dv">30</span>, <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>, <span class="at">MYSEED =</span> <span class="dv">12</span>)</span>
-<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a><span class="co"># All six minimal models, for the summary in the text below</span></span>
-<span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a>minimal_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a>  minimal_model,</span>
-<span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a>  minimal_model_8,</span>
-<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a>  minimal_model_9,</span>
-<span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a>  minimal_model_10,</span>
-<span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a>  minimal_model_11,</span>
-<span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a>  minimal_model_12</span>
-<span id="cb16-73"><a href="#cb16-73" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-74"><a href="#cb16-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-75"><a href="#cb16-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a>Across these six runs, <span class="in">`r sum(!is.na(sapply(minimal_models, p_overall)))`</span> of them produced a minimal model whose terms are all significant, with overall p-values between <span class="in">`r fmt_p(min(sapply(minimal_models, p_overall), na.rm = TRUE))`</span> and <span class="in">`r fmt_p(max(sapply(minimal_models, p_overall), na.rm = TRUE))`</span>. Each of those would look like a publishable result, and each of them describes a relationship that does not exist. The two runs that kept no predictor at all are, in a sense, the honest outcome: the selection procedure only stops when there is nothing left to remove or when something looks significant.</span>
-<span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Lesson 1"}</span>
-<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a>Automatic model simplification comes with a considerable burden of multiple testing, especially if the initial full model was over-fitted (N &lt; 3k, where k is the number of parameters). Minimal models often look convincing, but the problematic history of getting there is often forgotten. Exploratory testing of many interaction terms is generally discouraged. Realistically, one can argue that interactions require <span class="co">[</span><span class="ot">16 times more data than main effects</span><span class="co">](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/)</span>. If N is small (e.g. N &lt; 30), it is better to test each predictor singly.</span>
-<span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb16-81"><a href="#cb16-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-82"><a href="#cb16-82" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Your turn"}</span>
-<span id="cb16-83"><a href="#cb16-83" aria-hidden="true" tabindex="-1"></a>Change <span class="in">`N_OBS`</span> and <span class="in">`N_MAIN_EFFECTS`</span> in the chunk above, or pick your own seed, and run <span class="in">`Model_Simplifier()`</span> again. How often does a minimal model survive when the data are generated from scratch? What happens if you keep 30 observations but reduce the number of predictors to 2, so that the full model is no longer over-fitted?</span>
-<span id="cb16-84"><a href="#cb16-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-85"><a href="#cb16-85" aria-hidden="true" tabindex="-1"></a>The function itself is in <span class="in">`R/model-simplifier.R`</span> if you want to see how the model selection works step by step.</span>
-<span id="cb16-86"><a href="#cb16-86" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a>minimal_model_10 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">10</span></span>
+<span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a>minimal_model_11 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">11</span></span>
+<span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a>minimal_model_12 <span class="ot">&lt;-</span> <span class="fu">Model_Simplifier</span>(</span>
+<span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_OBS =</span> <span class="dv">30</span>,</span>
+<span id="cb16-73"><a href="#cb16-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">N_MAIN_EFFECTS =</span> <span class="dv">6</span>,</span>
+<span id="cb16-74"><a href="#cb16-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">MYSEED =</span> <span class="dv">12</span></span>
+<span id="cb16-75"><a href="#cb16-75" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a><span class="co"># All six minimal models, for the summary in the text below</span></span>
+<span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a>minimal_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a>  minimal_model,</span>
+<span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a>  minimal_model_8,</span>
+<span id="cb16-81"><a href="#cb16-81" aria-hidden="true" tabindex="-1"></a>  minimal_model_9,</span>
+<span id="cb16-82"><a href="#cb16-82" aria-hidden="true" tabindex="-1"></a>  minimal_model_10,</span>
+<span id="cb16-83"><a href="#cb16-83" aria-hidden="true" tabindex="-1"></a>  minimal_model_11,</span>
+<span id="cb16-84"><a href="#cb16-84" aria-hidden="true" tabindex="-1"></a>  minimal_model_12</span>
+<span id="cb16-85"><a href="#cb16-85" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-86"><a href="#cb16-86" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-87"><a href="#cb16-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-88"><a href="#cb16-88" aria-hidden="true" tabindex="-1"></a>Across these six runs, <span class="in">`r sum(!is.na(sapply(minimal_models, p_overall)))`</span> of them produced a minimal model whose terms are all significant, with overall p-values between <span class="in">`r fmt_p(min(sapply(minimal_models, p_overall), na.rm = TRUE))`</span> and <span class="in">`r fmt_p(max(sapply(minimal_models, p_overall), na.rm = TRUE))`</span>. Each of those would look like a publishable result, and each of them describes a relationship that does not exist. The two runs that kept no predictor at all are, in a sense, the honest outcome: the selection procedure only stops when there is nothing left to remove or when something looks significant.</span>
+<span id="cb16-89"><a href="#cb16-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-90"><a href="#cb16-90" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Lesson 1"}</span>
+<span id="cb16-91"><a href="#cb16-91" aria-hidden="true" tabindex="-1"></a>Automatic model simplification comes with a considerable burden of multiple testing, especially if the initial full model was over-fitted (N &lt; 3k, where k is the number of parameters). Minimal models often look convincing, but the problematic history of getting there is often forgotten. Exploratory testing of many interaction terms is generally discouraged. Realistically, one can argue that interactions require <span class="co">[</span><span class="ot">16 times more data than main effects</span><span class="co">](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/)</span>. If N is small (e.g. N &lt; 30), it is better to test each predictor singly.</span>
+<span id="cb16-92"><a href="#cb16-92" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-93"><a href="#cb16-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-94"><a href="#cb16-94" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Your turn"}</span>
+<span id="cb16-95"><a href="#cb16-95" aria-hidden="true" tabindex="-1"></a>Change <span class="in">`N_OBS`</span> and <span class="in">`N_MAIN_EFFECTS`</span> in the chunk above, or pick your own seed, and run <span class="in">`Model_Simplifier()`</span> again. How often does a minimal model survive when the data are generated from scratch? What happens if you keep 30 observations but reduce the number of predictors to 2, so that the full model is no longer over-fitted?</span>
+<span id="cb16-96"><a href="#cb16-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-97"><a href="#cb16-97" aria-hidden="true" tabindex="-1"></a>The function itself is in <span class="in">`R/model-simplifier.R`</span> if you want to see how the model selection works step by step.</span>
+<span id="cb16-98"><a href="#cb16-98" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -506,7 +506,7 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 
 
 <p>Statistical testing is used to distinguish “significant” patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e.&nbsp;effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e.&nbsp;we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.</p>
-<p>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in <span class="citation" data-cites="forstmeier2017">Forstmeier et al. (<a href="#ref-forstmeier2017" role="doc-biblioref">2017</a>)</span>.</p>
+<p>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in <span class="citation" data-cites="forstmeier2016">(<a href="#ref-forstmeier2016" role="doc-biblioref">Forstmeier et al. 2016</a>)</span>.</p>
 <section id="tutorial-overview" class="level2">
 <h2 class="anchored" data-anchor-id="tutorial-overview">Tutorial Overview</h2>
 <p>This <strong>self-paced tutorial</strong> is intended to take several hours to complete. Each section works through one mistake using a worked example: we first reproduce the mistake in a simulated data set where we know the truth, and only then correct it.</p>
@@ -608,8 +608,8 @@ if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-forstmeier2017" class="csl-entry" role="listitem">
-Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2017. <span>“Detecting and Avoiding Likely False-Positive Findings – a Practical Guide.”</span> <em>Biological Reviews</em> 92 (4): 1941–68. <a href="https://doi.org/10.1111/brv.12315">https://doi.org/10.1111/brv.12315</a>.
+<div id="ref-forstmeier2016" class="csl-entry" role="listitem">
+Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2016. <span>“Detecting and Avoiding Likely False<span>-</span>Positive Findings&nbsp;<span></span>&nbsp;a Practical Guide.”</span> <em>Biological Reviews</em> 92 (4): 1941–68. <a href="https://doi.org/10.1111/brv.12315">https://doi.org/10.1111/brv.12315</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1230,7 +1230,7 @@ Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2017. <span>�
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>Statistical testing is used to distinguish "significant" patterns from random noise. P-values are supposed to tell us how often a pattern of a certain strength or magnitude (i.e. effect size for a given N) arises by chance alone. However, in practice, there are many mistakes that one can make during data analysis, and many of them will result in anti-conservative p-values. Hence, we often believe that we have discovered a real effect, but in fact this was just a matter of chance (i.e. we got a false-positive finding). According to my experience, anti-conservative p-values (or likewise confidence intervals that are too narrow) are a major reason why many research findings cannot be replicated between studies. Accordingly, meta-analyses show high levels of heterogeneity in effect sizes between studies.</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in @forstmeier2017.</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>Here we will work through the most common and most serious mistakes. If you learn to avoid these mistakes, you will less often be fooled by the data, and will less often waste your time on follow-up studies of phenomena that do not exist. If you also learn to recognize these mistakes in published studies, you will also less often get misled by the mistakes of others. More details can be found in <span class="co">[</span><span class="ot">@forstmeier2016</span><span class="co">]</span>.</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tutorial Overview</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
@@ -1245,8 +1245,8 @@ Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2017. <span>�
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="Software"}</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>This tutorial assumes you have the following software installed:</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span><span class="co">[</span><span class="ot">R</span><span class="co">](https://cran.r-project.org/)</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span><span class="co">[</span><span class="ot">RStudio</span><span class="co">](https://posit.co/download/rstudio-desktop/)</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">R</span><span class="co">](https://cran.r-project.org/)</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">RStudio</span><span class="co">](https://posit.co/download/rstudio-desktop/)</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>If you don't have them yet, follow <span class="co">[</span><span class="ot">these installation instructions</span><span class="co">](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html)</span>. You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector). If you don't, visit <span class="co">[</span><span class="ot">this introduction to R</span><span class="co">](https://www.tutorialspoint.com/r/index.htm)</span>.</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1279,29 +1279,22 @@ Forstmeier, Wolfgang, Eric-Jan Wagenmakers, and Timothy H. Parker. 2017. <span>�
 <span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>Many sections end with a prompt to change one of the numbers in the simulation. Run the chunk again and look at how easily a "significant" result can appear out of random noise.</span>
 <span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Support the LMU Open Science Center!"}</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>**Like this tutorial? Be sure to give [the repository]({{&lt; meta repo-url &gt;}}) a star and [follow us on GitHub](https://github.com/lmu-osc)!**</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>::: {.column width="5%"}</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>::: {.column width="47.5%"}</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Questions about this tutorial?"}</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>:::::::: columns</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>:::: {.column width="47.5%"}</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Support the LMU Open Science Center!"}</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>**Like this tutorial? Be sure to give [the repository]({{&lt; meta repo-url &gt;}}) a star and [follow us on GitHub](https://github.com/lmu-osc)!**</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>::: {.column width="5%"}</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>:::: {.column width="47.5%"}</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Questions about this tutorial?"}</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>**If you have questions for the author of this tutorial, please take a look at the [About](about.qmd) page.**</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>::::::::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
