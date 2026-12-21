@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/footer/accessibilty.html</loc>
-    <lastmod>2026-12-14T10:34:54.719Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/footer/imprint.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/LICENSE.html</loc>
-    <lastmod>2026-12-14T10:34:54.716Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/index.html</loc>
-    <lastmod>2026-12-14T10:34:54.721Z</lastmod>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/slopes.html</loc>
+    <lastmod>2026-12-21T01:55:30.279Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/repeated-measures.html</loc>
-    <lastmod>2026-12-14T10:34:54.721Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/LICENSE-CODE.html</loc>
-    <lastmod>2026-12-14T10:34:54.716Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/non-gaussian-data/index.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/about.html</loc>
-    <lastmod>2026-12-14T10:34:54.718Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/slopes.html</loc>
-    <lastmod>2026-12-14T10:34:54.721Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/genetic-relatedness.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
+    <lastmod>2026-12-21T01:55:30.279Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/index.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/LICENSE-CODE.html</loc>
+    <lastmod>2026-12-21T01:55:30.273Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/footer/accessibilty.html</loc>
+    <lastmod>2026-12-21T01:55:30.277Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/about.html</loc>
+    <lastmod>2026-12-21T01:55:30.275Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/multiple-testing/index.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/footer/imprint.html</loc>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
   </url>
   <url>
     <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/footer/privacy.html</loc>
-    <lastmod>2026-12-14T10:34:54.720Z</lastmod>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/LICENSE.html</loc>
+    <lastmod>2026-12-21T01:55:30.273Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/non-gaussian-data/index.html</loc>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/genetic-relatedness.html</loc>
+    <lastmod>2026-12-21T01:55:30.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lmu-osc.github.io/common-mistakes-in-statistics/pseudoreplication/index.html</loc>
+    <lastmod>2026-12-21T01:55:30.279Z</lastmod>
   </url>
 </urlset>
