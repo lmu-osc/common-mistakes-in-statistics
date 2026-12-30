@@ -27,6 +27,27 @@ This tutorial assumes you have the following software installed:
 If you don't have them yet, follow [these installation instructions](https://malikaihle.github.io/Introduction-RStudio-Git-GitHub/installing_software.html). You should also know some R basics (e.g. how to select a value in a data frame, how to create a vector). If you don't, visit [this introduction to R](https://www.tutorialspoint.com/r/index.htm).
 :::
 
+::: {.callout title="Lessons learned from the Tutorials" collapse="true"}
+::: {.callout-tip title="Lesson 1"}
+**Automatic model simplification comes with a considerable burden of multiple testing, especially if the initial full model was over-fitted** (N < 3k, where k is the number of parameters). Minimal models often look convincing, but the problematic history of getting there is often forgotten. Exploratory testing of many interaction terms is generally discouraged. Realistically, one can argue that interactions require [16 times more data than main effects](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/). **If N is small (e.g. N < 30), it is better to test each predictor singly.**
+:::
+::: {.callout-tip title="Lesson 2A"}
+Note the meaning of the term "pseudoreplication", in contrast to having truly independent samples only. The assumption of independence of data points is being violated. **With pseudoreplication, p-values become simply incorrect: standard errors (and confidence intervals) are too small, and confidence in the difference is too high.**
+:::
+::: {.callout-tip title="Lesson 2B"}
+**Fitting individual ID as a random intercept takes care of the repeated measurements per individual and restores the correct p-value.**
+:::
+::: {.callout-tip title="Lesson 2C"}
+Sometimes **pseudoreplication lies in slopes rather than intercepts**, i.e. individuals differ not in their mean value of the dependent variable (*y*) but rather in how the dependent variable changes in response to another variable (*x*). This variable *x* may be continuous or just consist of two conditions (environment 1 vs. 2). A **random slope model** accounts for the fact that individuals differ in their response to *x*, and this may be necessary to consider as soon as you have 3 or more values per individual. More generally, failing to see the true structure of dependencies yields much spurious significance. There is a large body of literature reporting significant treatment by laying order interactions — most likely a huge collection of false-positive findings.
+:::
+::: {.callout-tip title="Lesson 2D"}
+Non-independence of data points may sometimes be hard to account for completely. Besides relatedness of individuals (causing non-independence in heritable traits), there is **often spatial or temporal autocorrelation in the data**. All these dependencies can be modeled, but this is challenging and rarely done perfectly. Note that, we normally would not have such pedigree information. Hence p-values often remain anti-conservative, and this explains in part the difficulties in replicating findings.
+:::
+::: {.callout-tip title="Lesson 3"}
+The **use of non-Gaussian models (especially Poisson models) should always ring an alarm bell**! Has the author accounted for over-dispersion? Does a Gaussian model (which is fail-safe and equally powerful; see [@knief2021]) yield the same conclusion? If not, better don't trust the Poisson model!
+:::
+:::
+
 ## Packages
 
 The tutorial uses the following packages. If any of them are missing, remove the `#` in front of the `install.packages()` line and run it.
