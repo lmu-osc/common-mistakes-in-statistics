@@ -231,7 +231,7 @@ h2.mod
 Hence, we estimate heritability from how much of the total variance can be explained by relatedness in the pedigree. Here, this is 36.4%, the remaining 63.6% is residual variance.
 
 ::: {.callout-tip title="Lesson 2D"}
-Non-independence of data points may sometimes be hard to account for completely. Besides relatedness of individuals (causing non-independence in heritable traits), there is often spatial or temporal autocorrelation in the data. All these dependencies can be modeled, but this is challenging and rarely done perfectly. Note that, in the wild, we normally would not have such pedigree information. Hence p-values often remain anti-conservative, and this explains in part the difficulties in replicating findings.
+Non-independence of data points may sometimes be hard to account for completely. Besides relatedness of individuals (causing non-independence in heritable traits), there is **often spatial or temporal autocorrelation in the data**. All these dependencies can be modeled, but this is challenging and rarely done perfectly. Note that, we normally would not have such pedigree information. Hence p-values often remain anti-conservative, and this explains in part the difficulties in replicating findings.
 :::
 
 ::: {.callout title="Your turn!" .exercise}

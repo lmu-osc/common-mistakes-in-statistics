@@ -149,7 +149,7 @@ Note that the parameter estimates are still the same (`r round(coef(model2)[1], 
 This is because the model assumes that there are N = 100 independent samples in each group, and with such a high N, a difference of `r round(abs(coef(model2)[2]), 3)` cm would not easily arise by chance. Nothing was gained, though: we measured the same 20 people, we just wrote each measurement down ten times.
 
 ::: {.callout-tip title="Lesson 2A"}
-Note the meaning of the term "pseudoreplication", in contrast to having truly independent samples only. The assumption of independence of data points is being violated. With pseudoreplication, p-values become simply incorrect: standard errors (and confidence intervals) are too small, and confidence in the difference is too high.
+Note the meaning of the term "pseudoreplication", in contrast to having truly independent samples only. The assumption of independence of data points is being violated. **With pseudoreplication, p-values become simply incorrect: standard errors (and confidence intervals) are too small, and confidence in the difference is too high.**
 :::
 
 ## A more realistic example: measurement error
@@ -208,7 +208,7 @@ Note that this gets us back to the correct p-value (p = `r fmt_p(summary(model4)
 The mixed-effects model does here exactly what the study design calls for: it treats the 10 measurements of a person as repeated observations of that person, rather than as 10 independent people.
 
 ::: {.callout-tip title="Lesson 2B"}
-Fitting individual ID as a random intercept takes care of the repeated measurements per individual and restores the correct p-value.
+**Fitting individual ID as a random intercept takes care of the repeated measurements per individual and restores the correct p-value.**
 :::
 
 ::: {.callout title="Your turn!" .exercise}
